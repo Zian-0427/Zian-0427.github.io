@@ -19,7 +19,7 @@ redirect_from:
 
 # 🧑‍💻 Biography
 
-I am now a fourth-year Ph.D. student at <a href='https://www.ai.pku.edu.cn'>the Institute for Artificial Intelligence</a>, Peking University, advised by <a href='https://muhanzhang.github.io'>Prof. Muhan Zhang</a>. I have interned at the <a href='https://klingai.com/global/'>Kling Team</a> and the <a href='https://www.happyhorse.com/'>HappyHorse Team</a> for video generation research and indursrial model development.
+I am now a fourth-year Ph.D. student at <a href='https://www.ai.pku.edu.cn'>the Institute for Artificial Intelligence</a>, Peking University, advised by <a href='https://muhanzhang.github.io'>Prof. Muhan Zhang</a>. I have interned at the <a href='https://klingai.com/global/'>Kling Team</a> and the <a href='https://www.happyhorse.com/'>HappyHorse (HappyWan) Team</a> for video generation research and indursrial model development.
 
 
 # 🔬 Research Interests
@@ -33,6 +33,7 @@ If you are interested in these areas, feel free to reach out!
 
 # 🎖 Honors and Awards
 <div class="profile-list">
+  <div class="profile-item"><strong>2026.12</strong>, Taotian Scholarship (8 graduate recipients per year)</div>
   <div class="profile-item"><strong>2025.10</strong>, Doctoral Dean’s Scholarship, Institute for Artificial Intelligence, Peking University</div>
   <div class="profile-item"><strong>2020.12, 2021.12, 2022.12</strong>, National Scholarship for Undergraduate Student</div>
   <div class="profile-item"><strong>2021.12</strong>, Outstanding Student Pioneer of Tianjin University (Nomination Award) (only 10 awardees and 5 nominated awardees university-wide per year)</div>
@@ -57,7 +58,7 @@ If you are interested in these areas, feel free to reach out!
   <div class="profile-item profile-item-with-logo">
     <img class="profile-logo" src="../images/HH.png" alt="HappyHorse Logo" />
     <div>
-      <div><strong>2026.05 - now</strong>, <a href='https://www.happyhorse.com/'>HappyHorse Team</a>, Alibaba Token Foundry (T-star intern)</div>
+      <div><strong>2026.05 - now</strong>, <a href='https://www.happyhorse.com/'>HappyHorse (HappyWan) Team</a>, Alibaba Token Foundry (T-star intern)</div>
       <div class="profile-detail"><em>Development of the next-generation Happy Horse series</em></div>
     </div>
   </div>
