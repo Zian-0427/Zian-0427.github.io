@@ -1,0 +1,46 @@
+---
+layout: folio
+title: Blog
+permalink: /blog/
+excerpt: Research notes by Zian Li on generative models, video and geometry.
+---
+<section class="blog">
+  <div class="blog-heading">
+    <h1>Blog</h1>
+    {% if site.posts.size > 0 %}<a href="/feed.xml" class="back">RSS ↗</a>{% endif %}
+  </div>
+  {% for post in site.posts %}
+  <article class="story">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    <div><h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    <p>{{ post.excerpt | strip_html | truncatewords: 45 | escape }}</p></div>
+  </article>
+  {% else %}
+  <div class="quiet">
+    <svg viewBox="0 0 960 240" role="img" aria-label="Sunset over a lake and distant hills" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b2c6d8"/><stop offset=".4" stop-color="#ffceb1"/><stop offset=".63" stop-color="#ffac75"/><stop offset="1" stop-color="#697e9b"/></linearGradient>
+        <linearGradient id="water" x2=".8" y2=".3"><stop stop-color="#8aa3b8"/><stop offset=".65" stop-color="#f8c3a7"/><stop offset="1" stop-color="#9fa8b8"/></linearGradient>
+        <filter id="grain"><feTurbulence baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h960v240H0z"/>
+      <circle cx="577" cy="104" r="39" fill="#fff2c9"/>
+      <path fill="#b88b8b" d="M0 107L75 98 124 110 255 85 320 103 358 99 465 124 498 120 594 138 698 115 753 112 895 85 960 86V160H0"/>
+      <path fill="#7a7588" d="M0 84L84 107 142 101 230 125 316 117 420 140 603 151 712 127 746 130 860 104 960 82V162H0"/>
+      <path fill="#465572" d="M0 90L65 111 150 127 187 126 221 135 395 152 612 154 687 148 744 136 786 141 900 103 960 108V170H0"/>
+      <path fill="url(#water)" d="M0 153h960v87H0z"/>
+      <g stroke="#fff3d6" stroke-linecap="round" fill="none">
+        <path stroke-width="2.5" d="M536 156h79m-65 5h53m-48 6h55m-78 6h58m-17 8h38m-55 6h22m-39 11h47m-6 12h27"/>
+        <path d="M415 163h70m-85 11h31m91 21h41m20 34h-43m83-52h66m18 14h-29M265 190h47m-129-15h81"/>
+      </g>
+      <path fill="#303f54" d="M960 120L811 152 791 161 730 166 831 171 862 179 960 184M0 121L58 143 126 155 182 169 108 170 0 167"/>
+      <path fill="#182f42" d="M0 147L96 176 250 188 330 208 403 219 430 240H0M960 174L911 196 817 208 739 231 683 240H960"/>
+      <path fill="none" stroke="#484962" stroke-width="1.6" d="M375 68q6-2 10 4 2-6 9-7m20 16q4-1 7 3 2-4 7-4m-83 4q4-2 7 2 2-5 7-5"/>
+      <path filter="url(#grain)" opacity=".14" d="M0 0h960v240H0z"/>
+    </svg>
+    <h2>No posts yet.</h2>
+    <p>I’ll use this space for research notes and the experiments behind my papers.</p>
+    <a href="/#-publications" class="back">Explore my publications <span aria-hidden="true">→</span></a>
+  </div>
+  {% endfor %}
+</section>
