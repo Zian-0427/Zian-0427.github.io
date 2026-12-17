@@ -1,0 +1,54 @@
+{% comment %}Decorative sketches, not experimental results.{% endcomment %}
+<svg class="sketch" viewBox="0 0 128 84" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+{% case include.art %}
+{% when 'duet' %}
+  <g stroke-width="1.3">
+  {% for n in (0..8) %}
+  <path stroke="#d0683f" d="M-4 {{ 20 | plus: n }} C35 {{ 10 | plus: n | plus: n }},80 {{ 114 | minus: n | minus: n }},133 {{ 21 | plus: n }}"/>
+  <path stroke="#246d85" d="M-4 {{ 61 | minus: n }} C43 {{ 68 | plus: n | plus: n }},83 {{ -30 | plus: n | plus: n }},133 {{ 63 | minus: n }}"/>
+  {% endfor %}
+  </g>
+{% when 'canvas' %}
+  {% for i in (0..2) %}
+  {% assign offset = i | times: -7 | plus: 28 %}
+  <g transform="translate({{ i | times: 15 | plus: 12 }},{{ offset }})">
+    <rect width="74" height="44" rx="3" fill="#96bac7" stroke="#fffdf6" stroke-width="2"/>
+    <circle cx="49" cy="16" r="8" fill="#ffe1af"/>
+    <path d="M1 32L26 15 44 31 64 19 73 24V43H1Z" fill="#43728c"/>
+    <path d="M1 36L16 29 34 37 54 24 73 33V43H1Z" fill="#183e54"/>
+    {% if i == 2 %}<path d="M1 1h15v11H1zm32 0h15v11H33zm-17 22h16v10H16zm44-12h13v11H60z" fill="#f5f0e5" opacity=".93"/>{% endif %}
+  </g>
+  {% endfor %}
+{% when 'subject' %}
+  {% for i in (0..2) %}
+  <g transform="translate({{ i | times: 38 | plus: 8 }},17)">
+    <rect width="35" height="50" rx="2" fill="#496c87"/>
+    <path d="M0 36L35 22V50H0Z" fill="#163649"/>
+    <circle cx="{{ i | times: 8 | plus: 9 }}" cy="{{ i | times: -5 | plus: 24 }}" r="7" fill="#ffc581"/>
+  </g>
+  {% endfor %}
+{% when 'memory' %}
+  {% for i in (0..6) %}
+    <rect x="{{ i | times: 11 | plus: 9 }}" y="{{ i | times: -3 | plus: 26 }}" width="41" height="48" rx="3" stroke="#407b80" stroke-width="1.6" fill="#f8f2e4"/>
+  {% endfor %}
+  <path d="M84 23h20M84 30h15M84 37h18" stroke="#cc6944" stroke-width="2.4"/>
+{% when 'symmetry' or 'completeness' %}
+  <g transform="translate(64 42)" stroke-width="1.4">
+  {% for n in (0..11) %}<ellipse rx="37" ry="14" transform="rotate({{ n | times: 15 }}) scale(1 .72)" stroke="{% if n < 6 %}#3b718e{% else %}#ce704e{% endif %}"/>{% endfor %}
+  </g>
+{% else %}
+  {% case include.art %}
+  {% when 'flash' %}<path d="M8 27h34M16 36h35M5 45h37M20 54h36" stroke="#d87548" stroke-width="2.4"/>{% assign shift = 13 %}
+  {% when 'recon' %}<ellipse cx="64" cy="42" rx="54" ry="31" stroke="#4d8b99" stroke-dasharray="3 4"/>{% assign shift = 0 %}
+  {% else %}{% assign shift = 0 %}
+  {% endcase %}
+  <g transform="translate({{ shift }} 0) rotate({{ include.angle }} 64 42)">
+  <path d="M21 52L43 56 52 34 75 30 88 50 78 69 54 69 43 56M52 34L41 16M75 30L87 10 109 19 103 42 88 50M54 69L52 34 88 50" stroke="#497889" stroke-width="2"/>
+  <g fill="#21566a" stroke="#f8f5ef" stroke-width="1.5">
+    <circle cx="43" cy="56" r="6"/><circle cx="52" cy="34" r="7"/><circle cx="88" cy="50" r="7"/><circle cx="75" cy="30" r="5"/><circle cx="109" cy="19" r="4"/>
+    <circle cx="21" cy="52" r="4"/><circle cx="78" cy="69" r="5"/><circle cx="54" cy="69" r="4"/>
+  </g>
+  <g fill="#df7240"><circle cx="41" cy="16" r="6"/><circle cx="87" cy="10" r="4"/><circle cx="103" cy="42" r="5"/></g>
+  </g>
+{% endcase %}
+</svg>

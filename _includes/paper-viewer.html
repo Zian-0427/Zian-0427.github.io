@@ -1,0 +1,27 @@
+<dialog class="viewer" aria-labelledby="fig-title" aria-describedby="fig-description">
+  <div class="viewer-top">
+    <div class="fig-index" aria-live="polite"></div>
+    <button class="prev" aria-label="Previous paper" title="Previous paper (←)">←</button>
+    <button class="next" aria-label="Next paper" title="Next paper (→)">→</button>
+    <button class="close-view" aria-label="Close figure" autofocus>×</button>
+  </div>
+  <a class="large-view" target="_blank" rel="noopener" title="Open full-size figure in a new tab">
+    <img alt="">
+  </a>
+  <div class="film" hidden>
+    <div class="film-strip"><img alt="A DUET output for the corgi prompt at the selected seed"></div>
+    <div class="film-controls">
+      <button class="play" type="button" aria-label="Show samples">▶</button>
+      <input type="range" min="0" max="4" value="0" step="1" aria-label="DUET sample">
+      <output>Sample 1</output>
+    </div>
+  </div>
+  <div class="viewer-body" aria-live="polite">
+    <h3 id="fig-title"></h3>
+    <p id="fig-description"></p>
+  </div>
+  <div class="viewer-bottom">
+    <a class="source" target="_blank" rel="noopener">View in paper ↗</a>
+    <button class="switch-view" type="button" hidden>Show samples</button>
+  </div>
+</dialog>
