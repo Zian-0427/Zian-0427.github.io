@@ -14,7 +14,7 @@ papers:
     size: [1680, 567]
     image: duet.png
     figure: "1"
-    description: "DUET generates video in two steps. One expert lays out the scene and another refines the details."
+    description: "DUET generates video in **two steps**. One expert lays out the scene and another refines the details."
     alt: "Five seeds for the same corgi prompt, with DMD, sCM and DUET outputs in successive rows."
     source: "https://arxiv.org/pdf/2608.09637#page=1"
     samples: true
@@ -52,7 +52,7 @@ papers:
     size: [1284, 728]
     image: flash.png
     figure: "1"
-    description: "FlashMol generates stable molecules in as few as four steps on QM9."
+    description: "FlashMol generates stable molecules in as few as **four steps** on QM9."
     alt: "Higher points mean more stable molecules. The purple points show FlashMol at four, five and eight model evaluations."
     source: "https://arxiv.org/pdf/2605.07020#page=2"
     angle: 0
@@ -95,6 +95,10 @@ papers:
     note: "Spotlight"
     authors: "Shaoheng Yan, <strong>Zian Li</strong><sup>&#8224;</sup>, Muhan Zhang"
     url: "https://arxiv.org/abs/2506.13174"
+    award:
+      title: "Best Paper"
+      event: "Peking University AI TechDay 2026"
+      url: "https://www.ai.pku.edu.cn/info/1086/4190.htm"
     art: "recon"
     size: [460, 600]
     figure: 1
@@ -108,6 +112,10 @@ papers:
     authors: "<strong>Zian Li</strong><sup>&#42;</sup>, Cai Zhou<sup>&#42;</sup>, Xiyuan Wang, Xingang Peng, Muhan Zhang"
     url: "https://arxiv.org/abs/2410.03655"
     code: "https://github.com/GraphPKU/GeoRCG"
+    award:
+      title: "Outstanding Paper (Top 10)"
+      event: "Peking University AI TechDay 2025"
+      url: "https://www.ai.pku.edu.cn/info/1086/3400.htm"
     art: "rcg"
     size: [1968, 428]
     image: rcg.png
@@ -148,7 +156,7 @@ papers:
   <div id="-biography">
     <h1>Zian Li <span lang="zh-Hans">李自安</span></h1>
     <p>I’m a fourth-year Ph.D. student at Peking University’s <a href="https://www.ai.pku.edu.cn">Institute for Artificial Intelligence</a>, advised by <a href="https://muhanzhang.github.io">Prof.&nbsp;Muhan Zhang</a>.</p>
-    <p>I study how to scale generative models for video, images, and molecules. My current focus is <strong>video generation</strong>, building on my work at <a href="https://klingai.com/global/">Kling</a> and <a href="https://www.happywan.com/">HappyWan</a>.</p>
+    <p>I work on <strong>video generation</strong>. I’m currently a <strong class="current-role">T-Star Intern</strong> on the <a href="https://www.happywan.com/">HappyWan</a> team at Alibaba. Previously, I worked on autoregressive video generation and world models at <a href="https://klingai.com/global/">Kling</a>.</p>
     <div class="contact" aria-label="Contact">
       <a href="mailto:{{ site.author.email }}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2"/><path d="m2 5 8 6 8-6"/></svg>Email</a>
       <a href="{{ site.author.googlescholar | escape }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m1 7 9-4 9 4-9 4zM5 9v5q5 4 10 0V9M18 8v6"/></svg>Google Scholar</a>
@@ -187,7 +195,10 @@ papers:
       <div class="venue">{{ paper.venue }}{% if paper.note %} <em>· &nbsp;{{ paper.note }}</em>{% endif %}</div>
       <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
       <div class="authors">{{ paper.authors }}</div>
-      {% if paper.description %}<p class="takeaway">{{ paper.description | escape }}</p>{% endif %}
+      {% if paper.award %}
+      <small class="paper-award"><strong>{{ paper.award.title | escape }}</strong> · <a href="{{ paper.award.url | escape }}">{{ paper.award.event | escape }}</a></small>
+      {% endif %}
+      {% if paper.description %}<div class="takeaway">{{ paper.description | escape | markdownify | strip }}</div>{% endif %}
     </div>
     <div class="links">
       <a href="{{ paper.url }}" aria-label="Paper — {{ paper.title | escape }}">Paper <span aria-hidden="true">↗</span></a>
@@ -199,18 +210,18 @@ papers:
 
 <section class="block" id="-research-interests">
   <h2>Research interests</h2>
-  <p>How can we generate high-quality samples in fewer steps? I study this question in video and molecular modeling.</p>
+  <p>I study scalable generative models for video, images, and molecules. My interests range from the expressive power of learned representations to the design, acceleration, and deployment of generative models. My current focus is video generation.</p>
   <div class="topics">
     <div class="topic">
       <h3><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="2" y="8" width="20" height="15" rx="2.5"/><path d="M6 5h17a2 2 0 0 1 2 2v12M10 2h16a2 2 0 0 1 2 2v11"/><path class="accent" d="m10 12 6 3.5-6 3.5z"/></svg>Video generation</h3>
-      <p>In <a href="#paper-duet">DUET</a>, we distill video generation to two steps while preserving diversity. In <a href="#paper-canvas">CanvasMAR</a>, we study how a visual canvas can guide generation. I also work on pretraining, video VAEs, and refiners.</p>
+      <p>Model architectures, pretraining paradigms, few-step distillation, refiners, and generation-friendly VAEs.</p>
     </div>
     <div class="topic">
       <h3><svg viewBox="0 0 30 26" aria-hidden="true"><path d="m6 9 8-4 9 5-2 10-9 2-6-7zM6 9l15 11M14 5l-2 17"/><circle cx="6" cy="9" r="3"/><circle cx="21" cy="20" r="3"/><circle cx="23" cy="10" r="3.5" class="accent"/></svg>AI for science</h3>
-      <p>I study what geometric representations can express. In <a href="#paper-geo">LENSEs</a>, we use pretrained representations to guide molecule generation. With <a href="#paper-flash">FlashMol</a>, we generate molecules in as few as four steps. I’m also interested in AI for biology.</p>
+      <p>Geometric representations, molecular pretraining, few-step molecule generation, and AI for biology.</p>
     </div>
   </div>
-  <p class="invitation">Working on similar questions? <a href="mailto:{{ site.author.email }}">I’d love to hear from you</a>.</p>
+  <p class="invitation">If you’re interested in these areas, feel free to <a href="mailto:{{ site.author.email }}">reach out</a>!</p>
 </section>
 
 <section class="block" id="experience">
@@ -236,12 +247,20 @@ papers:
     <div class="position" role="listitem">
       <span>Sep 2023 – Present<small>Expected Jul 2028</small></span>
       <img src="/images/PKU%20logo.png" alt="" loading="lazy">
-      <div><strong>Peking University</strong><p>Ph.D. student, Institute for Artificial Intelligence</p></div>
+      <div>
+        <strong>Peking University</strong>
+        <p class="degree">Ph.D. student in Computer Science and Technology</p>
+        <p>Institute for Artificial Intelligence</p>
+      </div>
     </div>
     <div class="position" role="listitem">
       <span>Sep 2019 – Jul 2023</span>
       <img src="/images/TJU%20logo.png" alt="" loading="lazy">
-      <div><strong>Tianjin University</strong><p>B.E., School of Future Technology</p></div>
+      <div>
+        <div class="school-line"><strong>Tianjin University</strong><strong class="rank">Rank 1/159</strong></div>
+        <p class="degree">B.E. in Computer Science and Technology</p>
+        <p>School of Future Technology</p>
+      </div>
     </div>
   </div>
 </section>
@@ -251,27 +270,35 @@ papers:
   <dl class="awards timeline">
     <div class="award">
       <dt>Dec 2026</dt>
-      <dd><strong>Taotian Scholarship</strong><span>One of eight graduate students selected each year</span></dd>
+      <dd><strong>Taotian Scholarship of Peking University</strong><span><strong>8 graduate students</strong> selected each year at the <strong>institute level</strong></span></dd>
     </div>
     <div class="award">
       <dt>Oct 2025</dt>
-      <dd><strong>Doctoral Dean’s Scholarship</strong><span>Institute for Artificial Intelligence, Peking University</span></dd>
+      <dd><strong>Doctoral Dean’s Scholarship, Institute for Artificial Intelligence, Peking University</strong></dd>
     </div>
     <div class="award">
-      <dt>Dec 2020, 2021 &amp; 2022</dt>
-      <dd><strong>National Scholarship for Undergraduate Students</strong><span>Awarded three years in a row</span></dd>
+      <dt>Jun 2023</dt>
+      <dd><strong>Outstanding Graduate of Tianjin University</strong></dd>
+    </div>
+    <div class="award">
+      <dt>Dec 2022</dt>
+      <dd><strong>National Scholarship</strong><span><strong>Top ~2%</strong> at the <strong>school level</strong></span></dd>
     </div>
     <div class="award">
       <dt>Dec 2021</dt>
-      <dd><strong>Outstanding Student Pioneer of Tianjin University</strong> · Nomination Award<span>Five nominees and ten awardees university-wide each year</span></dd>
+      <dd><strong>National Scholarship</strong><span><strong>Top ~2%</strong> at the <strong>school level</strong></span></dd>
+    </div>
+    <div class="award">
+      <dt>Dec 2021</dt>
+      <dd><strong>Outstanding Student Pioneer of Tianjin University (Nomination Award)</strong><span><strong>5 nominees</strong> and 10 awardees <strong>university-wide</strong> each year</span></dd>
     </div>
     <div class="award">
       <dt>Aug 2021</dt>
-      <dd><strong>First Prize</strong> · National Zhou Peiyuan Competition on Mechanics<span>Approximately the top 0.3%</span></dd>
+      <dd><strong>First Prize, National Zhou Peiyuan Competition on Mechanics</strong><span>Approximately the <strong>top 0.3%</strong></span></dd>
     </div>
     <div class="award">
-      <dt>Apr 2021</dt>
-      <dd><strong>Meritorious Winner (First Prize)</strong> · Interdisciplinary Contest in Modeling (ICM)</dd>
+      <dt>Dec 2020</dt>
+      <dd><strong>National Scholarship</strong><span><strong>Top ~2%</strong> at the <strong>school level</strong></span></dd>
     </div>
   </dl>
 </section>
