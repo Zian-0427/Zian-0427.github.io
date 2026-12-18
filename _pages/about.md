@@ -156,7 +156,7 @@ papers:
   <div id="-biography">
     <h1>Zian Li <span lang="zh-Hans">李自安</span></h1>
     <p>I’m a fourth-year Ph.D. student at Peking University’s <a href="https://www.ai.pku.edu.cn">Institute for Artificial Intelligence</a>, advised by <a href="https://muhanzhang.github.io">Prof.&nbsp;Muhan Zhang</a>.</p>
-    <p>I work on <strong>video generation</strong>. I’m currently a <strong class="current-role">T-Star Intern</strong> on the <a href="https://www.happywan.com/">HappyWan</a> team at Alibaba. Previously, I worked on autoregressive video generation and world models at <a href="https://klingai.com/global/">Kling</a>.</p>
+    <p>I work on <strong>video generation</strong>. I’m currently interning on the <a href="https://www.happywan.com/">HappyWan</a> team at Alibaba. Previously, I worked on autoregressive video generation and world models at <a href="https://klingai.com/global/">Kling</a>.</p>
     <div class="contact" aria-label="Contact">
       <a href="mailto:{{ site.author.email }}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="17" height="12" rx="2"/><path d="m2 5 8 6 8-6"/></svg>Email</a>
       <a href="{{ site.author.googlescholar | escape }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m1 7 9-4 9 4-9 4zM5 9v5q5 4 10 0V9M18 8v6"/></svg>Google Scholar</a>
@@ -196,7 +196,7 @@ papers:
       <h3><a href="{{ paper.url }}">{{ paper.title | escape }}</a></h3>
       <div class="authors">{{ paper.authors }}</div>
       {% if paper.award %}
-      <small class="paper-award"><strong>{{ paper.award.title | escape }}</strong> · <a href="{{ paper.award.url | escape }}">{{ paper.award.event | escape }}</a></small>
+      <small class="paper-award"><a href="{{ paper.award.url | escape }}">{{ paper.award.event | escape }}</a> <span><strong>{{ paper.award.title | escape }}</strong></span></small>
       {% endif %}
       {% if paper.description %}<div class="takeaway">{{ paper.description | escape | markdownify | strip }}</div>{% endif %}
     </div>
